@@ -2,7 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
-import Product from "./Product.js";
+import { Product } from "./Product.js";
 
 dotenv.config();
 
@@ -21,7 +21,9 @@ app.get("/products", async (req, res) => {
     const products = await Product.find().sort({ createdAt: -1 });
     res.json(products);
   } catch (err) {
-    res.status(500).json({ message: "Failed to load products", error: err.message });
+    res
+      .status(500)
+      .json({ message: "Failed to load products", error: err.message });
   }
 });
 
