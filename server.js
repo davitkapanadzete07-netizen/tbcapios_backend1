@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
 import { Product } from "./Product.js";
+import authRouter from "./authRouter.js";
 
 dotenv.config();
 
@@ -27,8 +28,7 @@ app.get("/products", async (req, res) => {
   }
 });
 
-// აქ მიებმება მომავალში:
-// app.use("/api/auth", authRouter);
+app.use("/api/auth", authRouter);
 // app.use("/api/upload", uploadRouter);
 
 async function start() {
